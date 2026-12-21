@@ -249,9 +249,10 @@ addEventListener('keydown',e=>{if(e.target.matches&&e.target.matches('input, tex
  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();window.go(cur-1)}
  else if(k==='Home')window.go(0);else if(k==='End')window.go(slides.length-1);
  else if(k==='k'||k==='K'||k==='ㅏ')tg('hideKo');else if(k==='a'||k==='A'||k==='ㅁ')allA();else if(k==='f'||k==='F')fs()});
-stage.addEventListener('click',e=>{if(document.body.classList.contains('drawing'))return;
+stage.addEventListener('click',e=>{
  const kb=e.target.closest('.kb');if(kb){kb.closest('.ex').classList.toggle('kv');return}
  const lk=e.target.closest('[data-go]');if(lk){const t=document.getElementById(lk.dataset.go);if(t)window.go(slides.indexOf(t));return}
+ if(document.body.classList.contains('drawing'))return;
  if(e.target.closest('.q'))return;
  const ex=e.target.closest('.ex');if(ex){ex.classList.toggle('mk')}});
 stage.querySelectorAll('.q').forEach(q=>q.addEventListener('click',()=>q.classList.toggle('open')));
