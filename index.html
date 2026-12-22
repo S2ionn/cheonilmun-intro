@@ -1,4 +1,28 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>천일문 입문 수업 슬라이드</title>
-<style>body{margin:0;font:16px/1.6 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;color:#1E2A20}main{max-width:760px;margin:0 auto;padding:24px 16px}h1{font-size:24px;margin:0 0 14px;color:#435845}a{display:block;padding:9px 10px;border-bottom:1px solid #C7CDBE;color:#435845;text-decoration:none}a:first-of-type{border-top:1px solid #C7CDBE}a:hover{background:#E6EBE1}</style></head>
-<body><main><h1>천일문 입문 수업 슬라이드</h1><a href="ch01.html">CHAPTER 01&nbsp;&nbsp;문장의 기본 구조와 동사</a><a href="ch02.html">CHAPTER 02&nbsp;&nbsp;시제</a><a href="ch03.html">CHAPTER 03&nbsp;&nbsp;조동사</a><a href="ch04.html">CHAPTER 04&nbsp;&nbsp;태</a><a href="ch05.html">CHAPTER 05&nbsp;&nbsp;명사 역할 to-v, v-ing</a><a href="ch06.html">CHAPTER 06&nbsp;&nbsp;명사 수식 to-v, v-ing, p.p.</a><a href="ch07.html">CHAPTER 07&nbsp;&nbsp;부사 to-v, 분사구문</a><a href="ch08.html">CHAPTER 08&nbsp;&nbsp;명사절</a><a href="ch09.html">CHAPTER 09&nbsp;&nbsp;관계사절 I</a><a href="ch10.html">CHAPTER 10&nbsp;&nbsp;관계사절 II, 부사절</a><a href="ch11.html">CHAPTER 11&nbsp;&nbsp;부정, 비교, 가정법</a><a href="ch12.html">CHAPTER 12&nbsp;&nbsp;it, 특수 구문</a></main></body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="page-lock" content="1">
+<title>천일문 입문 수업 슬라이드</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fffdf5;color:#222;font-family:"IM혜민 Regular","IM_Hyemin-Regular","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+form{width:min(320px,86vw)}h1{font-size:24px;line-height:1.35;margin:0 0 14px}
+div{display:flex;gap:6px}input{flex:1;min-width:0;font:inherit;font-size:18px;padding:9px 10px;border:1px solid #aaa58f;border-radius:4px;background:#fff}
+button{font:inherit;font-size:18px;padding:9px 14px;border:1px solid #aaa58f;border-radius:4px;background:#fff0b0;color:#222;cursor:pointer;white-space:nowrap}
+p{margin:10px 0 0;min-height:24px;color:#c4373b}
+</style></head><body>
+<form hidden><h1>천일문 입문 수업 슬라이드</h1><div><input type="password" aria-label="비밀번호" placeholder="비밀번호" autocomplete="current-password" required><button>열기</button></div><p role="alert"></p></form>
+<script>
+(()=>{
+const K="총론:열쇠", F="index.html.bin", SALT=Uint8Array.from("a093bff7fa86075606f6f21797c4dffa".match(/../g),x=>parseInt(x,16)), f=document.querySelector("form"), i=f.querySelector("input"), b=f.querySelector("button"), p=f.querySelector("p"), S=crypto.subtle;
+const load=()=>fetch(F,{cache:"no-cache"}).then(r=>{ if(!r.ok) throw Error("net"); return r.arrayBuffer(); });
+let data=load(); data.catch(()=>{});
+const open=async raw=>{ const d=await data, k=await S.importKey("raw",raw,"AES-GCM",false,["decrypt"]); return new TextDecoder().decode(await S.decrypt({name:"AES-GCM",iv:d.slice(0,12)},k,d.slice(12))); };
+const show=h=>{ document.open(); document.write(h); document.close(); };
+const form=()=>{ f.hidden=false; if(top===self) i.focus(); };
+f.onsubmit=async e=>{ e.preventDefault(); if(b.disabled) return; b.disabled=true; b.textContent="여는 중"; p.textContent=""; let h, raw;
+  try{ raw=await S.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:SALT,iterations:2000000},await S.importKey("raw",new TextEncoder().encode(i.value.trim()),"PBKDF2",false,["deriveBits"]),256); h=await open(raw); }
+  catch(x){ const bad=x.name==="OperationError"; p.textContent=bad?"비밀번호가 다릅니다.":"파일을 불러오지 못했습니다."; if(!bad){ data=load(); data.catch(()=>{}); } b.disabled=false; b.textContent="열기"; i.select(); return; }
+  try{ localStorage.setItem(K,btoa(String.fromCharCode(...new Uint8Array(raw)))); }catch(x){}
+  show(h); };
+let s=null; try{ s=localStorage.getItem(K); }catch(x){}
+if(!s) form(); else open(Uint8Array.from(atob(s),c=>c.charCodeAt(0))).then(show,form);
+})();
+</script></body></html>
